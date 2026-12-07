@@ -338,8 +338,6 @@
       map.addSource("selected-route", {
         type: "geojson",
         data: route,
-        tolerance: 0,
-        maxzoom: 22,
       });
     }
     if (!map.getLayer("route-outline")) {
