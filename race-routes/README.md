@@ -7,7 +7,7 @@ apostrophes, and write `&` as `and`.
 
 | Race | GPX filename |
 | --- | --- |
-| Valencia Marathon 2026 | `2026-12-06-valencia-marathon-2026.gpx` |
+| Maratón Valencia 2026 | `2026-12-06-maraton-valencia-2026.gpx` |
 | Osaka Marathon | `2026-02-22-osaka-marathon.gpx` |
 | La Jolla Half Marathon | `2026-05-16-la-jolla-half-marathon.gpx` |
 | San Francisco Pride Run 2026 | `2026-06-27-san-francisco-pride-run-2026.gpx` |
