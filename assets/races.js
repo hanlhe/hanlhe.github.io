@@ -30,7 +30,6 @@
   const detailName = document.getElementById("detail-name");
   const detailIcon = document.getElementById("detail-icon");
   const detailDate = document.getElementById("detail-date");
-  const detailTime = document.getElementById("detail-time");
   const elevationPanel = document.getElementById("elevation-panel");
   const elevationPlot = document.getElementById("elevation-plot");
   const elevationRange = document.getElementById("elevation-range");
@@ -543,7 +542,6 @@
       year: "numeric",
       timeZone: "UTC",
     }).format(new Date(`${race.date}T12:00:00Z`));
-    detailTime.textContent = race.time;
     setLink("detail-result", race.result);
     setLink("detail-race", race.raceUrl);
 

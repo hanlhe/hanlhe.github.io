@@ -926,8 +926,8 @@ html:has(#theme-synthwave:checked) .page-intro h1 {
 .detail-topline {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
 }
 
 .detail-icon {
@@ -937,6 +937,7 @@ html:has(#theme-synthwave:checked) .page-intro h1 {
 }
 
 .race-detail h2 {
+  flex: 1 1 auto;
   min-width: 0;
   font-size: clamp(1.125rem, 1.5vw, 1.5rem);
   line-height: 1.2;
@@ -948,31 +949,10 @@ html:has(#theme-synthwave:checked) .race-detail h2 {
 }
 
 .detail-date {
+  flex: 0 0 auto;
   color: var(--muted);
   font-size: 0.82rem;
-  margin: 0.25rem 0 0.75rem;
-}
-
-.detail-time {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.6rem 0.75rem;
-  border-radius: 0.7rem;
-  background: var(--panel-raised);
-}
-
-.detail-time span {
-  color: var(--muted);
-  font-size: 0.82rem;
-}
-
-.detail-time strong {
-  font-family: "JinGleya Sans", sans-serif;
-  font-size: 1.35rem;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
+  margin: 0;
 }
 
 .map-shell {
