@@ -352,6 +352,7 @@
           "line-color": "#1b1429",
           "line-width": 7,
           "line-opacity": 0.8,
+          "line-occlusion-opacity": 1,
         },
       });
       map.addLayer({
@@ -363,6 +364,7 @@
           "line-color": "#f97316",
           "line-width": 3.5,
           "line-opacity": 0.95,
+          "line-occlusion-opacity": 1,
           ...(streetDetail ? { "line-emissive-strength": 1 } : {}),
         },
       });
