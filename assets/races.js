@@ -43,6 +43,7 @@
   let map;
   let mapboxPromise;
   let mapStyleReady = false;
+  let allRouteData;
   let selectedRoute;
   let currentProfile;
   let profileMarker;
@@ -148,6 +149,28 @@
       points.push([lat / 10 ** precision, lon / 10 ** precision]);
     }
     return points;
+  }
+
+  function allRoutes() {
+    if (!allRouteData) {
+      allRouteData = {
+        type: "FeatureCollection",
+        features: Object.entries(routeData).map(([url, route]) => ({
+          type: "Feature",
+          properties: { url },
+          geometry: {
+            type: "MultiLineString",
+            coordinates: route.lines.map((segment) =>
+              decodePolyline(segment, route.precision).map(([lat, lon]) => [
+                lon,
+                lat,
+              ])
+            ),
+          },
+        })),
+      };
+    }
+    return allRouteData;
   }
 
   function metersBetween(first, second) {
@@ -321,7 +344,42 @@
   }
 
   function renderRoute(mapboxgl) {
-    if (!map || !mapStyleReady || !selectedRoute) return;
+    if (!map || !mapStyleReady) return;
+    if (!map.getSource("all-routes")) {
+      map.addSource("all-routes", { type: "geojson", data: allRoutes() });
+    }
+    if (!map.getLayer("all-route-outline")) {
+      map.addLayer({
+        id: "all-route-outline",
+        type: "line",
+        source: "all-routes",
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: {
+          "line-color": "#1b1429",
+          "line-width": 4,
+          "line-opacity": 0.65,
+          "line-occlusion-opacity": 1,
+        },
+      });
+      map.addLayer({
+        id: "all-route-line",
+        type: "line",
+        source: "all-routes",
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: {
+          "line-color": "#a99db8",
+          "line-width": 2,
+          "line-opacity": 0.8,
+          "line-occlusion-opacity": 1,
+        },
+      });
+    }
+    const routeFilter = selectedRoute
+      ? ["!=", ["get", "url"], selectedRoute.url]
+      : null;
+    map.setFilter("all-route-outline", routeFilter);
+    map.setFilter("all-route-line", routeFilter);
+    if (!selectedRoute) return;
     const animate =
       selectedRoute.animate &&
       selectedRoute.length > 0 &&
@@ -409,6 +467,7 @@
         decodePolyline(segment, route.precision).map(([lat, lon]) => [lon, lat])
       );
       selectedRoute = {
+        url,
         data: {
           type: "Feature",
           properties: {},
